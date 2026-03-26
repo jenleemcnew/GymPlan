@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Gym Plan</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Gym Plan">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f0f0f'/><text y='.9em' font-size='72' x='50%' dominant-baseline='middle' text-anchor='middle'>💪</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0f0f0f;color:#f0ede8;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif}
+#app{display:flex;flex-direction:column;height:100%;max-width:480px;margin:0 auto}
+
+/* Header */
+.gh{padding:env(safe-area-inset-top,20px) 16px 12px;padding-top:calc(env(safe-area-inset-top,20px) + 16px);border-bottom:1px solid #2e2e2e;background:#0f0f0f;flex-shrink:0}
+.gt{font-size:11px;color:#888;letter-spacing:.1em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.gs{font-size:22px;font-weight:700;letter-spacing:-.03em;margin-top:1px}
+
+/* Tabs */
+.tabs{display:flex;gap:6px;padding:10px 16px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #2e2e2e;background:#0f0f0f;flex-shrink:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:7px 16px;border-radius:20px;border:1px solid #2e2e2e;background:transparent;color:#888;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap;letter-spacing:.03em}
+.tab.on{border-color:#e8c547;color:#0f0f0f;background:#e8c547}
+
+/* Scroll area */
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.panel{display:none;padding:0 16px 40px}
+.panel.on{display:block}
+
+/* Hero */
+.hero{padding:16px 0 8px;display:flex;justify-content:space-between;align-items:flex-start}
+.dn{font-size:26px;font-weight:700;letter-spacing:-.03em}
+.df{font-size:13px;color:#888;margin-top:3px}
+.badge{font-size:10px;font-weight:600;padding:4px 10px;border-radius:20px;letter-spacing:.05em;white-space:nowrap;margin-top:6px}
+.bl{background:rgba(232,197,71,.18);color:#e8c547}
+.bu{background:rgba(232,124,90,.18);color:#e87c5a}
+.ba{background:rgba(126,184,247,.18);color:#7eb8f7}
+.bf{background:rgba(126,203,168,.18);color:#7ecba8}
+
+/* Sections */
+.sec{margin-top:16px}
+.stitle{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#666;padding-bottom:8px;border-bottom:1px solid #222;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dl{background:#e8c547}.du{background:#e87c5a}.da{background:#7eb8f7}.dg{background:#7ecba8}.dc{background:#b89df5}
+
+/* Exercise cards */
+.card{background:#1a1a1a;border-radius:12px;margin-bottom:8px;border:1px solid #252525;overflow:hidden;transition:border-color .15s}
+.card.op{border-color:#333}
+.cm{padding:13px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.cn{font-size:14px;font-weight:500;flex:1;line-height:1.35}
+.cs{font-size:11px;color:#666;white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums}
+.cv{width:15px;height:15px;flex-shrink:0;color:#444;transition:transform .2s}
+.card.op .cv{transform:rotate(180deg)}
+.cd{display:none;padding:10px 14px 13px;font-size:13px;color:#999;line-height:1.65;border-top:1px solid #222}
+.card.op .cd{display:block}
+
+/* Cardio rows */
+.cr{background:#1a1a1a;border-radius:12px;padding:13px 14px;border:1px solid #252525;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.crn{font-size:14px;font-weight:500;flex:1}
+.crt{font-size:11px;color:#666;font-variant-numeric:tabular-nums}
+.cri{font-size:18px;width:22px;text-align:center}
+
+/* Note */
+.note{background:#1a1a1a;border-left:3px solid #e8c547;border-radius:0 10px 10px 0;padding:12px 14px;font-size:13px;color:#999;line-height:1.65;margin-top:16px}
+.nl{font-size:10px;font-weight:600;color:#e8c547;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+</style>
+</head>
+<body>
+<div id="app">
+
+<div class="gh">
+  <div class="gt">Thu – Mon</div>
+  <div class="gs">Gym Plan</div>
+</div>
+
+<div class="tabs">
+  <button class="tab on" onclick="sw('thu',this)">Thu</button>
+  <button class="tab" onclick="sw('fri',this)">Fri</button>
+  <button class="tab" onclick="sw('sat',this)">Sat</button>
+  <button class="tab" onclick="sw('sun',this)">Sun</button>
+  <button class="tab" onclick="sw('mon',this)">Mon</button>
+</div>
+
+<div class="scroll">
+
+<!-- THURSDAY -->
+<div class="panel on" id="p-thu">
+  <div class="hero"><div><div class="dn">Thursday</div><div class="df">Legs + Core</div></div><div class="badge bl">Legs & Core</div></div>
+  <div class="sec"><div class="stitle"><span class="dot dl"></span>Warm-up</div>
+    <div class="cr"><span class="cri">🚶</span><span class="crn">Treadmill walk</span><span class="crt">5 min</span></div>
+  </div>
+  <div class="sec"><div class="stitle"><span class="dot dl"></span>Legs</div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Leg press (machine)</span><span class="cs">4 × 12</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Feet hip-width. Avoid locking knees at the top — much easier on the low back than squats. Change weight between sets.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Romanian deadlift (dumbbells)</span><span class="cs">3 × 10</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Neutral spine, hinge from hips. Stop if back pain. Use lifting straps if wrists bother you.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Seated leg curl (machine)</span><span class="cs">3 × 12</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Isolates hamstrings, no spinal load. Controlled — don't jerk the weight. Change weight between sets.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Seated leg extension (machine)</span><span class="cs">3 × 12</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Don't hyperextend at the top. Squeeze quads, lower with control. Change weight between sets.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Calf raises</span><span class="cs">3 × 15</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Seated or standing machine. Seated preferred if low back is flaring. Change weight between sets.</div></div>
+  </div>
+  <div class="sec"><div class="stitle"><span class="dot dc"></span>Core</div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Dead bug</span><span class="cs">3 × 10 each</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Slow and controlled. Opposite arm & leg extend while keeping low back flat on floor. Great for back pain — no spinal flexion.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Forearm plank</span><span class="cs">3 × 30 sec</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Forearms on ground — avoids wrist strain from carpal tunnel. Keep hips level, don't sag or pike.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Pallof press (cable or band)</span><span class="cs">3 × 10 each</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Anti-rotation core. Stand sideways to cable, press straight out, hold 1 sec. No overhead movement. Change weight between sets.</div></div>
+  </div>
+  <div class="sec"><div class="stitle"><span class="dot dl"></span>Cool-down</div>
+    <div class="cr"><span class="cri">🚶</span><span class="crn">Treadmill walk</span><span class="crt">2–5 min</span></div>
+  </div>
+  <div class="note"><div class="nl">Note</div>Avoid barbell back squats — leg press gives similar stimulus with far less spinal load. Use lifting straps for RDLs if grip or wrist fatigue is an issue.</div>
+</div>
+
+<!-- FRIDAY -->
+<div class="panel" id="p-fri">
+  <div class="hero"><div><div class="dn">Friday</div><div class="df">Shoulders & Back</div></div><div class="badge bu">Shoulders & Back</div></div>
+  <div class="sec"><div class="stitle"><span class="dot du"></span>Warm-up</div>
+    <div class="cr"><span class="cri">🚶</span><span class="crn">Treadmill walk</span><span class="crt">5 min</span></div>
+  </div>
+  <div class="sec"><div class="stitle"><span class="dot du"></span>Back (supported)</div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Seated cable row (neutral grip)</span><span class="cs">4 × 12</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Use the neutral/parallel grip handle. Squeeze shoulder blades together — don't shrug. Change weight between sets.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Lat pulldown (neutral grip bar)</span><span class="cs">4 × 10</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Pull to upper chest — NEVER behind the neck. Use the parallel/neutral attachment. Change weight between sets.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Single-arm dumbbell row</span><span class="cs">3 × 12 each</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Rest knee and hand on bench — takes all load off the low back. Keep wrist neutral.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Chest-supported row (incline bench)</span><span class="cs">3 × 12</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Lie chest-down on incline bench with dumbbells. Fully supported — great on back pain days.</div></div>
+  </div>
+  <div class="sec"><div class="stitle"><span class="dot du"></span>Shoulders (pain-safe)</div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Cable face pull</span><span class="cs">3 × 15</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Cable at forehead height, rope attachment. Pull to forehead, arms at 90°. Do NOT go overhead. Change weight between sets.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Dumbbell lateral raise (partial)</span><span class="cs">3 × 12</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Stop at shoulder height only. Slight forward lean. She: very light weights (5–8 lbs). Skip if shoulder pain flares.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Reverse pec deck (machine)</span><span class="cs">3 × 12</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Sit facing pad, arms at 90°. No overhead range of motion. Very shoulder-friendly. Change weight between sets.</div></div>
+  </div>
+  <div class="sec"><div class="stitle"><span class="dot du"></span>Cool-down</div>
+    <div class="cr"><span class="cri">🚶</span><span class="crn">Treadmill walk</span><span class="crt">2–5 min</span></div>
+  </div>
+  <div class="note"><div class="nl">Note</div>No overhead pressing at all. If shoulder pain flares on laterals, drop them and add an extra set of face pulls instead.</div>
+</div>
+
+<!-- SATURDAY -->
+<div class="panel" id="p-sat">
+  <div class="hero"><div><div class="dn">Saturday</div><div class="df">Arms + Light Core</div></div><div class="badge ba">Arms & Core</div></div>
+  <div class="sec"><div class="stitle"><span class="dot da"></span>Warm-up</div>
+    <div class="cr"><span class="cri">🚶</span><span class="crn">Treadmill walk</span><span class="crt">5 min</span></div>
+  </div>
+  <div class="sec"><div class="stitle"><span class="dot da"></span>Biceps</div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Hammer curl (neutral grip)</span><span class="cs">4 × 12</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Thumbs up — neutral grip means less wrist rotation, easier on carpal tunnel. Use straps if wrists fatigue.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Incline dumbbell curl (seated)</span><span class="cs">3 × 10</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Set bench to ~60°. Arms hang naturally. Great stretch at the bottom — very effective for the bicep.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Cable curl (EZ bar or rope)</span><span class="cs">3 × 12</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">EZ bar reduces wrist stress vs a straight bar. Rope keeps wrists even more neutral. Change weight between sets.</div></div>
+  </div>
+  <div class="sec"><div class="stitle"><span class="dot da"></span>Triceps</div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Tricep pushdown (rope)</span><span class="cs">4 × 12</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Rope keeps wrists neutral — best for carpal tunnel. Don't flare elbows out. Change weight between sets.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Overhead cable tricep ext. (rope)</span><span class="cs">3 × 12</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Arms to 90° overhead only. If shoulder pain, switch to skull crushers on incline bench instead. Change weight between sets.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Bench dip (bodyweight)</span><span class="cs">3 × 10–12</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Keep elbows narrow. She can keep feet flat on floor for less load. Feet elevated increases difficulty.</div></div>
+  </div>
+  <div class="sec"><div class="stitle"><span class="dot dc"></span>Core</div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Bird dog</span><span class="cs">3 × 10 each</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">On hands and knees, extend opposite arm and leg. Hold 2 sec at top. Excellent for back stability.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Side plank (forearm)</span><span class="cs">2 × 20 sec each</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">From forearm — protects carpal tunnel. Knee-supported version is fine if back is flaring.</div></div>
+  </div>
+  <div class="sec"><div class="stitle"><span class="dot da"></span>Cool-down</div>
+    <div class="cr"><span class="cri">🚶</span><span class="crn">Treadmill walk</span><span class="crt">2–5 min</span></div>
+  </div>
+  <div class="note"><div class="nl">Carpal tunnel note</div>Use lifting straps for any curls causing wrist discomfort. Avoid straight barbell curls. Wrist wraps help on pressing days too.</div>
+</div>
+
+<!-- SUNDAY -->
+<div class="panel" id="p-sun">
+  <div class="hero"><div><div class="dn">Sunday</div><div class="df">Full Body + Mobility</div></div><div class="badge bf">Full Body</div></div>
+  <div class="sec"><div class="stitle"><span class="dot dg"></span>Warm-up</div>
+    <div class="cr"><span class="cri">🚶</span><span class="crn">Treadmill walk</span><span class="crt">5 min</span></div>
+  </div>
+  <div class="sec"><div class="stitle"><span class="dot dg"></span>Full body circuit — 3 rounds</div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Goblet squat (dumbbell)</span><span class="cs">12 reps</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Hold one dumbbell vertically at chest. Far less spinal load than a barbell squat.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Seated cable row</span><span class="cs">12 reps</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Same as Friday — neutral grip handle, squeeze shoulder blades. Change weight between sets.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Dumbbell step-up (low box)</span><span class="cs">10 each leg</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Hold dumbbells by sides — keeps wrists neutral. Push through the heel of the elevated foot.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Cable face pull</span><span class="cs">15 reps</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Never skip — shoulder health maintenance. Pull to forehead height, arms at 90°. Light weight, high reps.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Farmer carry (dumbbells)</span><span class="cs">30 sec</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Walk with heavy dumbbells by sides. Builds core stability. Use straps if wrist discomfort.</div></div>
+  </div>
+  <div class="sec"><div class="stitle"><span class="dot dc"></span>Mobility finish</div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Hip flexor / couch stretch</span><span class="cs">45 sec each</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Essential if you sit for work. Reduces low back tension. Back knee on floor, drive hips gently forward.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Thoracic extension (foam roller)</span><span class="cs">60 sec</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Roller perpendicular to spine at mid-back. Roll slowly from mid-back up toward shoulders. Great for back pain.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Doorway pec stretch</span><span class="cs">30 sec × 2</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Arms at 90° in doorframe — hold at this angle to avoid shoulder impingement. Lean gently forward.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Wrist flexor & extensor stretch</span><span class="cs">30 sec each</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Do these daily — not just gym days. Arm extended, gently pull fingers back (extensor), then down (flexor).</div></div>
+  </div>
+  <div class="sec"><div class="stitle"><span class="dot dg"></span>Cool-down</div>
+    <div class="cr"><span class="cri">🚶</span><span class="crn">Treadmill walk</span><span class="crt">2–5 min</span></div>
+  </div>
+  <div class="note"><div class="nl">Note</div>Sunday is the "glue" day — lighter load and mobility. If either of you is beat up, drop weights 20% and focus on form and stretch.</div>
+</div>
+
+<!-- MONDAY -->
+<div class="panel" id="p-mon">
+  <div class="hero"><div><div class="dn">Monday</div><div class="df">Legs + Core (volume)</div></div><div class="badge bl">Legs & Core</div></div>
+  <div class="sec"><div class="stitle"><span class="dot dl"></span>Warm-up</div>
+    <div class="cr"><span class="cri">🚶</span><span class="crn">Treadmill walk</span><span class="crt">5 min</span></div>
+  </div>
+  <div class="sec"><div class="stitle"><span class="dot dl"></span>Legs</div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Hip thrust (barbell or machine)</span><span class="cs">4 × 12</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Best glute exercise with zero spinal compression. Upper back on bench, drive through heels, squeeze at top. Change weight between sets.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Hack squat or sumo leg press</span><span class="cs">3 × 10</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Sumo stance shifts load to inner thighs and glutes. He can push weight hard here. Change weight between sets.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Walking lunge (dumbbells)</span><span class="cs">3 × 10 each</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Hold dumbbells by sides, torso upright. Skip or do stationary lunges if back pain flares.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Lying hamstring curl (machine)</span><span class="cs">3 × 12</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Sub in seated leg curl if prone position bothers your back — same hamstring benefit. Change weight between sets.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Standing calf raise (machine)</span><span class="cs">3 × 15</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Full range — deep stretch at bottom, full squeeze at top. Pause 1 sec at top. Change weight between sets.</div></div>
+  </div>
+  <div class="sec"><div class="stitle"><span class="dot dc"></span>Core</div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Cable woodchop (low to high)</span><span class="cs">3 × 10 each</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Rotational core. Start cable low, rotate and pull diagonally upward. Keep weight light. Change weight between sets.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Ab wheel (from knees)</span><span class="cs">3 × 8–10</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">Skip if back pain. Only roll as far as you can keep low back from arching.</div></div>
+    <div class="card" onclick="tog(this)"><div class="cm"><span class="cn">Glute bridge hold</span><span class="cs">3 × 30 sec</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="cd">On your back, feet flat, drive hips up and hold. One of the best low-back rehab movements. Squeeze glutes hard at top.</div></div>
+  </div>
+  <div class="sec"><div class="stitle"><span class="dot dl"></span>Cool-down</div>
+    <div class="cr"><span class="cri">🚶</span><span class="crn">Treadmill walk</span><span class="crt">2–5 min</span></div>
+  </div>
+  <div class="note"><div class="nl">Note</div>Hip thrusts are especially important for women 45+ — glute strength, bone density, and low-back support. He can load heavier on hack squat once form feels solid.</div>
+</div>
+
+</div><!-- end scroll -->
+</div><!-- end app -->
+
+<script>
+function sw(day,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('p-'+day).classList.add('on');
+  btn.classList.add('on');
+  document.querySelector('.scroll').scrollTo({top:0,behavior:'smooth'});
+}
+function tog(card){card.classList.toggle('op')}
+
+if('serviceWorker' in navigator){
+  const sw=`
+    const C='gymplan-v1';
+    self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.add('/'))));
+    self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));
+  `;
+  const blob=new Blob([sw],{type:'application/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
+}
+</script>
+</body>
+</html>
